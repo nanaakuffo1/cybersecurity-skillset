@@ -1,0 +1,2 @@
+User name,AWS access key,Event time,Event source,Event name,AWS region,Source IP address,User agent,Error code,Resources,Request ID,Event ID,Read-only,Event type,Recipient Account Id,Event category
+root,ASIAEXAMPLE8861FE18,2026-10-01T16:00:00Z,signin.amazonaws.com,ConsoleLogin,us-east-1,203.0.113.10,Mozilla/5.0,,[],11a72609-5edd-bbbf-a959-76636daa2e68,033d2bce-575a-ed2c-a5c5-650c8186a576,false,AwsApiCall,123456789012,Management

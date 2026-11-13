@@ -1,0 +1,13 @@
+{
+  "trailList": [
+    {
+      "Name": "org-audit-trail",
+      "IsMultiRegionTrail": true,
+      "IsOrganizationTrail": false,
+      "HomeRegion": "us-east-1",
+      "Status": {
+        "IsLogging": true
+      }
+    }
+  ]
+}

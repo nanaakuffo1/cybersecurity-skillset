@@ -1,0 +1,57 @@
+# Audit configuration for the fictional company "Orbitwell Analytics".
+# All names, domains and account IDs in this repository are synthetic.
+audit:
+  company: Orbitwell Analytics
+  quarter: 2026-Q4
+  audit_date: 2026-11-10          # "as of" date used for all age calculations
+  prepared_by: Security and Compliance Analyst
+  inactivity_days: 90
+  key_max_age_days: 90
+  cloudtrail_lookback_days: 90
+
+identity_provider:
+  name: Microsoft Entra ID
+  tenant: orbitwell.onmicrosoft.example
+  domain: orbitwell.example
+  # groups targeted by the "Require MFA for All Users" Conditional Access policy are read from the policy export
+
+aws_accounts:            # AWS documentation-style example account IDs
+  - {name: orbitwell-prod,   id: "111122223333", role: SecurityAuditor, purpose: Production}
+  - {name: orbitwell-legacy, id: "444455556666", role: ReadOnlyAccess,  purpose: Legacy (IAM console users)}
+  - {name: orbitwell-shared, id: "123456789012", role: SecurityAuditor, purpose: Shared services}
+  - {name: orbitwell-dev,    id: "777788889999", role: SecurityAuditor, purpose: Development}
+
+password_standard:       # baseline the IAM / IdP password policy is tested against
+  min_length: 14
+  require_symbols: true
+  require_numbers: true
+  require_uppercase: true
+  require_lowercase: true
+  max_age_days: 90       # set to null if your standard follows NIST SP 800-63B (no forced expiry)
+  reuse_prevention: 24
+
+approved_admins:         # people approved to hold privileged roles (Entra directory roles / AWS admin)
+  - ada.lovelace@orbitwell.example
+  - grace.hopper@orbitwell.example
+
+# Name aliases used when matching identity-provider display names to the HR roster
+name_aliases:
+  bill: william
+  bob: robert
+  liz: elizabeth
+  kate: katherine
+  sam: samantha
+
+# Accepted exceptions (allowlist). `check` takes one finding ID or a list. Matching identities are reported as "Accepted" instead of failing,
+# but only until the expiry date. Every exception needs an owner and a reason.
+accepted_exceptions:
+  - identity: breakglass-01@orbitwell.example
+    check: [E-MFA-ADMIN, E-ADMINS, E-INACTIVE]
+    reason: Documented break-glass account; credentials vaulted, sign-in alerting enabled
+    owner: ada.lovelace@orbitwell.example
+    expires: 2027-03-31
+  - identity: Sync_DC01_1a2b3c@orbitwell.onmicrosoft.example
+    check: E-NEVER
+    reason: Entra Connect directory sync account (expected, never signs in interactively)
+    owner: grace.hopper@orbitwell.example
+    expires: 2027-12-31

@@ -1,0 +1,13 @@
+{
+  "trailList": [
+    {
+      "Name": "dev-s3-monitor",
+      "IsMultiRegionTrail": false,
+      "IsOrganizationTrail": false,
+      "HomeRegion": "us-east-1",
+      "Status": {
+        "IsLogging": false
+      }
+    }
+  ]
+}

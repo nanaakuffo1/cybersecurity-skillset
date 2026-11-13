@@ -1,0 +1,2 @@
+User name,AWS access key,Event time,Event source,Event name,AWS region,Source IP address,User agent,Error code,Resources,Request ID,Event ID,Read-only,Event type,Recipient Account Id,Event category
+rquimby,ASIAEXAMPLE4D3485C5,2026-10-22T16:00:00Z,iam.amazonaws.com,CreateAccessKey,us-east-1,203.0.113.10,Mozilla/5.0,AccessDenied,[],ce3714af-99b4-9350-af2b-99b4d9acd158,90e0f4a0-fbdd-3933-cbd5-8bf61efd76e9,false,AwsApiCall,444455556666,Management

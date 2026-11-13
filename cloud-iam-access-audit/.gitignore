@@ -1,0 +1,11 @@
+# Never commit real audit evidence or reports. Only synthetic sample data belongs in this repo.
+evidence/
+real/
+*_real*
+reports/*
+!reports/sample/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+~$*.xlsx

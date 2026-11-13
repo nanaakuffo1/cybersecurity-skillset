@@ -1,0 +1,56 @@
+[
+  {
+    "DisplayName": "Require MFA for All Users",
+    "State": "enabled",
+    "Conditions": {
+      "Users": {
+        "IncludeGroups": [
+          "f53d4330-cdda-24ba-2d06-e8cf3805f907",
+          "0cdb1ca4-76ec-bdd6-8498-e113b227462c"
+        ],
+        "ExcludeUsers": []
+      },
+      "Applications": {
+        "IncludeApplications": [
+          "All"
+        ]
+      },
+      "ClientAppTypes": [
+        "all"
+      ]
+    },
+    "GrantControls": {
+      "BuiltInControls": [
+        "mfa"
+      ]
+    }
+  },
+  {
+    "DisplayName": "Microsoft-managed: MFA for admins accessing Microsoft Admin Portals",
+    "State": "enabled",
+    "Conditions": {
+      "Users": {
+        "IncludeRoles": [
+          "62e90394-69f5-4237-9190-012177145e10"
+        ],
+        "ExcludeUsers": [
+          "8c459ce2-67f4-8ad5-4d0b-0d1a91b0e1d9",
+          "9479e1e6-c927-7d9b-6e0d-264835ce8841"
+        ]
+      },
+      "Applications": {
+        "IncludeApplications": [
+          "MicrosoftAdminPortals"
+        ]
+      },
+      "ClientAppTypes": [
+        "all"
+      ]
+    },
+    "GrantControls": {
+      "BuiltInControls": [
+        "mfa"
+      ]
+    }
+  }
+]
