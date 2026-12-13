@@ -1,20 +1,19 @@
 # Security rules: reference and install notes
 
-Companion to SECURITY-RULES.md (version 1.1, Dec 12, 2026). Not loaded every session; open it when updating the rules.
+Companion to SECURITY-RULES.md (version 1.2, Dec 13, 2026). Not loaded every session; open it when updating the rules.
 
 ## Editions used (checked on OWASP's own pages, Dec 11, 2026)
 
 - OWASP Top 10:2025, https://top10.owasp.org/2025/ (the page names no newer edition).
 - OWASP ASVS 5.0.0, released May 30, 2025, https://asvs.owasp.org/ . Chapters V1 to V17.
 - OWASP Top 10 for LLM Applications 2026, announced Sep 1, 2026, https://genai.owasp.org/top-10-for-llm-applications-2026/
-- Reel: Michael Kocher (@michaelpkocher), Dec 10, 2026, https://www.instagram.com/reel/DgyH-vUpukz/
-- List: "20 things to have Claude do before launching your app", image shared by Nana, Dec 12, 2026 (author not shown).
+- Practice: pre-launch security practice adopted by Nana, Dec 2026 (five security documents, launch checklist, owner sign-off).
 
 The two ASVS citations added in 1.1 (V2 anti-automation for R13, V15 mass assignment for R3) match published write-ups of ASVS 5.0 (requirements 2.4.1 and 15.3.3); they were not checked on OWASP's own page.
 
 ## Rule counts
 
-42 rules in total (2 D, 25 R, 7 L, 3 N, 1 C, 3 P, 1 K). 14 credit the reel; P3 comes from the reel alone. 4 credit the list (R3, R4, R13, R16).
+42 rules in total (2 D, 25 R, 7 L, 3 N, 1 C, 3 P, 1 K). 16 credit [Practice]; P3 comes from it alone.
 35 cite an OWASP Top 10:2025 category, 23 cite an ASVS 5.0 chapter, 8 cite an LLM Top 10 2026 item.
 
 ## Changes from version 1.0 (65 rules to 42)
@@ -94,9 +93,9 @@ V8 Authorization (D1, R1, R3, R4, R5), V9 Self-contained Tokens (R15), V11 Crypt
 V13 Configuration (R16, R20), V14 Data Protection (D1, R4, R18, P2), V15 Secure Coding and Architecture (D1, R3),
 V16 Security Logging and Error Handling (R24, R25).
 Not used: V10 OAuth and OIDC (Supabase Auth handles it; add rules if an app runs its own OAuth server) and V17 WebRTC.
-Level: aim for ASVS Level 2 for any app holding client data (a recommendation, not a reel or OWASP requirement for these apps).
+Level: aim for ASVS Level 2 for any app holding client data (a recommendation, not an OWASP requirement for these apps).
 
-## The reel's example values (from its sample client portal)
+## Example values for a client portal
 
 Lockout after 5 wrong passwords; HTTPS on every page; monthly security updates; roles Owner, Staff, Clients;
 sign-out after 30 minutes idle; name and email kept, tax documents kept encrypted, SSN last 4 digits only, card number never stored;
